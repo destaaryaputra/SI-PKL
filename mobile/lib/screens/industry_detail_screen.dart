@@ -478,27 +478,29 @@ class _KuotaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Column(
-          children: [
-            Text(
-              value,
-              style: Theme.of(context).textTheme.titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold, color: textColor),
-            ),
-            Text(
-              label,
-              style: Theme.of(context).textTheme.bodySmall
-                  ?.copyWith(color: textColor),
-            ),
-          ],
-        ),
+    // Catatan: pemanggilan sudah membungkus widget ini dengan Expanded di dalam
+    // Row (lihat build()). Jangan kembalikan Expanded lagi di sini — ParentData
+    // Widget butuh parent Row/Column, dan di sini parent-nya ItemMasuk
+    // (TweenAnimationBuilder), sehingga Expanded kedua melempar galat layout.
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold, color: textColor),
+          ),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: textColor),
+          ),
+        ],
       ),
     );
   }

@@ -22,6 +22,8 @@ SI-PKL membantu siswa menemukan lokasi PKL di sekitar mereka, melihat informasi 
 - Melihat seluruh pengajuan siswa
 - Menyetujui atau menolak pengajuan
 - Mengelola data mitra dan kuota melalui API backend
+- Dashboard statistik dengan grafik (donat, batang, top 5, sebaran, meter kuota)
+- CRUD Data Siswa, Jurusan, Industri
 
 ## Arsitektur
 
@@ -40,9 +42,13 @@ Laravel Backend
 
 ```text
 SI-PKL/
-├── backend/     # Laravel REST API, autentikasi, database, dan aturan kuota
-├── mobile/      # Flutter Android/Web
-└── README.md
+├── backend/           # Laravel REST API, autentikasi, database, dan aturan kuota
+├── mobile/            # Flutter Android/Web
+├── laporan/           # Laporan progress mingguan (minggu 1-10) + laporan akhir
+├── helio-deploy/      # Konfigurasi deployment ke HelioHost
+├── .github/workflows/ # CI/CD pipeline (GitHub Actions)
+├── README.md
+└── LICENSE
 ```
 
 ## Persyaratan
@@ -178,6 +184,20 @@ flutter test
 flutter build web
 ```
 
+## Download APK
+
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/DestaArya/SI-PKL/releases/latest/download/app-release.apk)
+
+**APK Release**: [Download latest](https://github.com/DestaArya/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
+
+Atau build sendiri:
+
+```powershell
+cd mobile
+flutter build apk --release
+# Output: mobile/build/app/outputs/flutter-apk/app-release.apk
+```
+
 ## Catatan Keamanan
 
 - Jangan commit file `.env`.
@@ -187,6 +207,18 @@ flutter build web
 - Gunakan HTTPS saat backend online.
 - OpenStreetMap dan Overpass memiliki kebijakan penggunaan serta batas layanan masing-masing.
 
+## CI/CD Pipeline
+
+Project menggunakan GitHub Actions untuk:
+
+- **Backend**: PHPUnit tests, PHPStan static analysis, Laravel Pint code style
+- **Flutter**: Analyze, test, build web & APK
+- **Deploy**: Auto-deploy ke HelioHost pada push ke `main`
+
 ## Status Project
 
 Project saat ini berada pada tahap MVP aktif. Fitur autentikasi, industri, peta gratis, pencarian tempat sekitar, pengajuan PKL, dan approval dasar sudah tersedia. Modul admin CRUD lengkap, deployment online, dan penyamaan seluruh halaman dengan wireframe masih menjadi pekerjaan lanjutan.
+
+---
+
+**Dibangun dengan ❤️ oleh Desta Arya Putra (2413025058)** — Pendidikan Teknologi Informasi, Universitas Lampung
