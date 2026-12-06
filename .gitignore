@@ -5,6 +5,8 @@
 !README.md
 !AI_DECLARATION.md
 !.gitignore
+!LICENSE
+!.github/
 # PDF dan file proposal diabaikan
 *.pdf
 *.txt
