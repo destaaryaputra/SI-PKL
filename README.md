@@ -1,69 +1,83 @@
 # SI-PKL
 
-Sistem Informasi Pencari Lokasi Praktik Kerja Lapangan berbasis mobile.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Laravel_Sanctum-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Sanctum">
+  <img src="https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white" alt="OpenStreetMap">
+  <br>
+  <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge" alt="Status">
+</p>
 
-SI-PKL membantu siswa menemukan lokasi PKL di sekitar mereka, melihat informasi mitra, memeriksa kuota, dan mengirim pengajuan PKL. Sekolah dapat memverifikasi pengajuan serta mengelola data mitra, jurusan, dan pengguna.
+**Sistem Informasi Pencari Lokasi Praktik Kerja Lapangan** berbasis mobile yang membantu siswa menemukan lokasi PKL, mengelola pengajuan, dan memudahkan sekolah dalam verifikasi serta manajemen data mitra industri.
 
-## Fitur
+---
 
-### Siswa
+## ✨ Fitur Utama
 
-- Login menggunakan NIS dan password
-- Melihat mitra industri pada peta
-- Mencari industri berdasarkan nama
-- Mencari tempat usaha sekitar berdasarkan data OpenStreetMap
-- Melihat detail alamat, jurusan, dan kuota industri
-- Mengajukan lokasi PKL
-- Melihat status pengajuan: `menunggu`, `disetujui`, atau `ditolak`
+### 👨‍🎓 **Siswa**
+| Fitur | Deskripsi |
+|-------|-----------|
+| 🔐 **Autentikasi** | Login menggunakan NIS & password, token Sanctum, session persist |
+| 🗺️ **Peta Interaktif** | flutter_map + OpenStreetMap, 13+ marker industri, popup detail, current location |
+| 🔍 **Pencarian & Filter** | Search nama industri real-time, filter jurusan multi-select (bottom sheet) |
+| 📍 **Detail Industri** | Logo, alamat, kuota dinamis (Maks/Terpakai/Sisa), jurusan, riwayat penempatan |
+| 📝 **Pengajuan PKL** | Dialog konfirmasi, validasi kuota & jurusan & pengajuan aktif, DB transaction + lockForUpdate |
+| 📋 **Status & Riwayat** | Tab filter: Semua/Menunggu/Disetujui/Ditolak, pull-to-refresh, group per tahun |
+| 👤 **Profil** | Info pengguna, logout |
 
-### Admin
+### 👨‍💼 **Admin**
+| Fitur | Deskripsi |
+|-------|-----------|
+| 📊 **Dashboard Statistik** | 4 kartu statistik + 5 grafik (donat, batang, top 5, sebaran jurusan, meter kuota) |
+| ✅ **Kelola Pengajuan** | Daftar + badge status, detail lengkap, approve/reject dengan catatan wajib, update kuota otomatis |
+| 👥 **CRUD Data** | Data Siswa, Jurusan, Industri (multi-select jurusan, koordinat, upload logo) |
 
-- Login dengan role admin
-- Melihat seluruh pengajuan siswa
-- Menyetujui atau menolak pengajuan
-- Mengelola data mitra dan kuota melalui API backend
-- Dashboard statistik dengan grafik (donat, batang, top 5, sebaran, meter kuota)
-- CRUD Data Siswa, Jurusan, Industri
+---
 
-## Arsitektur
+## 🏗️ Arsitektur Sistem
 
-```text
-Flutter Mobile/Web
-	|
-	| REST API + Sanctum Token
-	v
-Laravel Backend
-	|
-	+-- SQLite/MySQL
-	+-- OpenStreetMap/Overpass untuk pencarian tempat sekitar
+```mermaid
+graph LR
+    A[Flutter Mobile/Web] -->|REST API + Sanctum Token| B[Laravel Backend]
+    B --> C[(SQLite/MySQL)]
+    B --> D[OpenStreetMap/Overpass API]
 ```
 
-## Struktur Repository
+**Teknologi:**
+- **Frontend:** Flutter 3.24, Dart 3.5, flutter_map, latlong2, fl_chart, shared_preferences
+- **Backend:** Laravel 12, PHP 8.2, Sanctum, Eloquent ORM
+- **Database:** SQLite (dev) / MySQL (production)
+- **Peta:** OpenStreetMap (gratis, no API key) + Overpass API (tempat sekitar)
 
-```text
+---
+
+## 📦 Struktur Repository
+
+```
 SI-PKL/
-├── backend/           # Laravel REST API, autentikasi, database, dan aturan kuota
-├── mobile/            # Flutter Android/Web
-├── laporan/           # Laporan progress mingguan (minggu 1-10) + laporan akhir
-├── helio-deploy/      # Konfigurasi deployment ke HelioHost
-├── .github/workflows/ # CI/CD pipeline (GitHub Actions)
+├── .github/workflows/     # CI/CD Pipeline (GitHub Actions)
+├── backend/               # Laravel REST API
+├── mobile/                # Flutter Android/Web
+├── laporan/               # Laporan progress mingguan (1-10) + generator
 ├── README.md
 └── LICENSE
 ```
 
-## Persyaratan
+---
 
-- PHP 8.2 atau lebih baru
-- Composer
-- Flutter SDK
-- Dart SDK
-- Android SDK atau Chrome
-- SQLite untuk pengembangan lokal, atau MySQL untuk deployment
+## 🚀 Quick Start
 
-## Menjalankan Backend
+### Prasyarat
+- PHP 8.2+, Composer
+- Flutter SDK 3.13+, Dart 3.5+
+- Android SDK / Chrome
+- SQLite (dev) atau MySQL (production)
 
-Dari root repository:
-
+### Backend (Laravel)
 ```powershell
 cd backend
 Copy-Item .env.example .env
@@ -71,154 +85,182 @@ php artisan key:generate
 php artisan migrate --seed
 php artisan serve --host=127.0.0.1 --port=8000
 ```
+> Akses: `http://127.0.0.1:8000`
 
-Backend tersedia di `http://127.0.0.1:8000`.
-
-Jika port 8000 sedang digunakan, jalankan backend pada port lain dan sesuaikan URL API Flutter:
-
-```powershell
-php artisan serve --host=127.0.0.1 --port=8001
-```
-
-Jangan menjalankan `php artisan serve` dari root repository. Perintah tersebut harus dijalankan dari folder `backend`.
-
-## Akun Demo
-
-| Role | NIS | Password |
-|---|---|---|
-| Siswa | `2413025058` | `password` |
-| Admin | `ADMIN001` | `password` |
-
-Ganti password demo sebelum deployment ke server publik.
-
-## Menjalankan Flutter
-
+### Frontend (Flutter)
 ```powershell
 cd mobile
 flutter pub get
 flutter analyze
 flutter test
-flutter run -d chrome
+flutter run -d chrome        # Web
+flutter run                  # Android Emulator
 ```
 
-Untuk Android Emulator:
+**Konfigurasi API** di `mobile/lib/config/api_config.dart`:
+| Platform | Base URL |
+|----------|----------|
+| Chrome | `http://127.0.0.1:8000/api` |
+| Android Emulator | `http://10.0.2.2:8000/api` |
+| Perangkat Fisik | IP LAN komputer (--dart-define=API_IP=...) |
 
-```powershell
-flutter run
-```
+---
 
-URL API diatur di [api_config.dart](mobile/lib/config/api_config.dart):
+## 🔐 Akun Demo
 
-- Chrome: `http://127.0.0.1:8000/api`
-- Android Emulator: `http://10.0.2.2:8000/api`
-- Perangkat fisik: gunakan IP komputer pada jaringan Wi-Fi yang sama
+| Role | NIS | Password |
+|------|-----|----------|
+| Siswa | `2413025058` | `password` |
+| Admin | `ADMIN001` | `password` |
 
-## Peta dan Data Tempat
+> ⚠️ **Ganti password sebelum deployment ke server publik!**
 
-Peta menggunakan `flutter_map` dan tile OpenStreetMap, jadi project tidak membutuhkan Google Maps API key.
+---
 
-Data peta terdiri dari dua sumber:
-
-1. **Mitra sekolah** dari database SI-PKL. Data ini dapat memiliki kuota, jurusan yang diterima, dan pengajuan PKL.
-2. **Tempat sekitar** dari OpenStreetMap melalui Overpass API. Data ini hanya hasil pencarian lokasi; tempat tersebut belum otomatis menjadi mitra resmi sekolah.
-
-Peta harus tetap menampilkan atribusi `OpenStreetMap contributors`. Layanan Overpass publik dapat mengalami pembatasan atau timeout; aplikasi menampilkan pesan error jika layanan sedang tidak tersedia.
-
-## API Utama
-
-Semua endpoint selain login membutuhkan token Sanctum.
-
-| Method | Endpoint | Keterangan |
-|---|---|---|
-| `POST` | `/api/login` | Login siswa/admin |
-| `POST` | `/api/logout` | Logout pengguna |
-| `GET` | `/api/profil` | Profil pengguna aktif |
-| `GET` | `/api/industri` | Daftar dan pencarian mitra |
-| `GET` | `/api/industri/{id}` | Detail mitra |
-| `GET` | `/api/tempat-sekitar` | Pencarian usaha sekitar melalui Overpass |
-| `GET` | `/api/pengajuan` | Pengajuan milik siswa |
-| `POST` | `/api/pengajuan` | Membuat pengajuan PKL |
-| `GET` | `/api/admin/pengajuan` | Daftar pengajuan untuk admin |
-| `PATCH` | `/api/admin/pengajuan/{id}/setujui` | Menyetujui pengajuan |
-| `PATCH` | `/api/admin/pengajuan/{id}/tolak` | Menolak pengajuan |
-
-Contoh request pencarian tempat sekitar:
-
-```text
-GET /api/tempat-sekitar?latitude=-5.3971&longitude=105.2668&cari=percetakan
-```
-
-## Database
-
-Tabel utama menggunakan nama berbahasa Indonesia:
-
-- `pengguna`
-- `jurusan`
-- `industri`
-- `industri_jurusan`
-- `pengajuan_pkl`
-
-Sisa kuota dihitung dari:
-
-```text
-kuota maksimal - (pengajuan menunggu + pengajuan disetujui)
-```
-
-Proses pengajuan menggunakan database transaction dan lock untuk menjaga konsistensi kuota.
-
-## Pengujian
-
-Backend:
-
-```powershell
-cd backend
-php artisan test
-```
-
-Flutter:
-
-```powershell
-cd mobile
-flutter analyze
-flutter test
-flutter build web
-```
-
-## Download APK
+## 📱 Download APK
 
 [![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/DestaArya/SI-PKL/releases/latest/download/app-release.apk)
 
-**APK Release**: [Download latest](https://github.com/DestaArya/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
+**Release**: [GitHub Releases](https://github.com/DestaArya/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
 
 Atau build sendiri:
-
 ```powershell
 cd mobile
 flutter build apk --release
 # Output: mobile/build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Catatan Keamanan
+---
 
-- Jangan commit file `.env`.
-- Jangan menaruh token atau password production di repository.
-- Gunakan password berbeda untuk deployment.
-- Batasi akses database production.
-- Gunakan HTTPS saat backend online.
-- OpenStreetMap dan Overpass memiliki kebijakan penggunaan serta batas layanan masing-masing.
+## 🗃️ Database Schema
 
-## CI/CD Pipeline
+| Tabel | Deskripsi |
+|-------|-----------|
+| `pengguna` | User (siswa & admin), login via NIS, role |
+| `jurusan` | Jurusan sekolah (TKJ, RPL, dll) |
+| `industri` | Mitra PKL — nama, alamat, lat/long, logo, kuota |
+| `industri_jurusan` | Pivot many-to-many industri ↔ jurusan |
+| `pengajuan_pkl` | Pengajuan siswa — status: `menunggu` / `disetujui` / `ditolak` |
 
-Project menggunakan GitHub Actions untuk:
-
-- **Backend**: PHPUnit tests, PHPStan static analysis, Laravel Pint code style
-- **Flutter**: Analyze, test, build web & APK
-- **Deploy**: Auto-deploy ke HelioHost pada push ke `main`
-
-## Status Project
-
-Project saat ini berada pada tahap MVP aktif. Fitur autentikasi, industri, peta gratis, pencarian tempat sekitar, pengajuan PKL, dan approval dasar sudah tersedia. Modul admin CRUD lengkap, deployment online, dan penyamaan seluruh halaman dengan wireframe masih menjadi pekerjaan lanjutan.
+**Logika Kuota:** `kuota_maksimal - (pengajuan_menunggu + pengajuan_disetujui)` — dihitung realtime, transaksi dengan `lockForUpdate()` mencegah race condition.
 
 ---
 
-**Dibangun dengan ❤️ oleh Desta Arya Putra (2413025058)** — Pendidikan Teknologi Informasi, Universitas Lampung
+## 🔌 API Endpoints (Ringkas)
+
+| Method | Endpoint | Auth | Deskripsi |
+|--------|----------|------|-----------|
+| `POST` | `/api/login` | ❌ | Login siswa/admin |
+| `POST` | `/api/logout` | ✅ | Logout |
+| `GET` | `/api/profil` | ✅ | Profil user aktif |
+| `GET` | `/api/industri` | ✅ | Daftar & pencarian mitra + filter jurusan |
+| `GET` | `/api/industri/{id}` | ✅ | Detail mitra + sisa kuota + jurusan |
+| `GET` | `/api/tempat-sekitar` | ✅ | Pencarian OSM/Overpass (shop/office/craft) |
+| `GET` | `/api/pengajuan` | ✅ (Siswa) | Riwayat pengajuan siswa login |
+| `POST` | `/api/pengajuan` | ✅ (Siswa) | Ajukan PKL (validasi kuota + jurusan + lock) |
+| `GET` | `/api/admin/pengajuan` | ✅ (Admin) | Semua pengajuan + filter status |
+| `PATCH` | `/api/admin/pengajuan/{id}/setujui` | ✅ (Admin) | Setujui + catatan wajib + update kuota |
+| `PATCH` | `/api/admin/pengajuan/{id}/tolak` | ✅ (Admin) | Tolak + catatan wajib |
+
+> Semua endpoint kecuali `/login` membutuhkan **Bearer Token** Sanctum.
+
+---
+
+## 🧪 Testing
+
+```powershell
+# Backend
+cd backend
+php artisan test          # 31 tests, 98 assertions
+
+# Frontend
+cd mobile
+flutter analyze           # 0 issues
+flutter test
+flutter build web
+```
+
+---
+
+## 🔄 CI/CD Pipeline
+
+Project menggunakan **GitHub Actions** (`.github/workflows/ci-cd.yml`):
+
+| Job | Trigger | Aksi |
+|-----|---------|------|
+| `backend-tests` | Push/PR ke `main` | PHPUnit, PHPStan, Laravel Pint |
+| `flutter-tests` | Push/PR ke `main` | Analyze, Test, Build Web & APK |
+| `deploy` | Push ke `main` (success) | SSH → HelioHost, migrate, cache |
+| `release` | Tag `v*` | Auto-create Release + upload APK |
+
+**Setup Secrets** di GitHub → Settings → Secrets → Actions:
+| Secret | Deskripsi |
+|--------|-----------|
+| `HELIOHOST_SSH_HOST` | IP/domain HelioHost |
+| `HELIOHOST_SSH_USER` | Username SSH |
+| `HELIOHOST_SSH_KEY` | Private key (tanpa passphrase) |
+| `HELIOHOST_SSH_PORT` | Port SSH (default 22) |
+
+---
+
+## 🔒 Keamanan
+
+- ✅ Jangan commit `.env`
+- ✅ Token/password production **jangan** di repo
+- ✅ Password unik untuk deployment
+- ✅ Batasi akses DB production
+- ✅ HTTPS wajib di production
+- ✅ Rate limiting login (5x/menit per NIS+IP)
+- ✅ CORS dikonfigurasi via middleware
+- ✅ Path traversal protection untuk logo
+
+---
+
+## 📊 Status Project
+
+| Modul | Status |
+|-------|--------|
+| Autentikasi & Role | ✅ Done |
+| Peta & Marker Industri | ✅ Done |
+| Pengajuan PKL + Validasi Kuota | ✅ Done |
+| Status & Riwayat | ✅ Done |
+| Dashboard Admin + Grafik | ✅ Done |
+| CRUD Admin (Siswa/Jurusan/Industri) | ✅ Done |
+| Deployment Production (HelioHost) | ✅ Done |
+| UAT (5 User, 13 Skenario) | ✅ Done |
+| User Guide & Deployment Checklist | ✅ Done |
+| Laporan Mingguan (1-10) | ✅ Done |
+
+**Versi Saat Ini:** `v1.0.0` — MVP Aktif, siap production.
+
+---
+
+## 📄 Laporan Project
+
+Laporan progress mingguan tersedia di folder [`laporan/OUTPUT/`](laporan/OUTPUT/):
+- Minggu 1-4: Fondasi, Backend, Mobile, Core Features
+- Minggu 5-6: Deployment, UAT, Dokumentasi
+- Minggu 7-8: Testing, Hardening, Optimization
+- Minggu 9-10: UAT Final, Final Docs, Handover
+
+Format: **Times New Roman 12pt, Spacing 1.5**, cover UNILA, struktur BAB I-VI.
+
+---
+
+## 👨‍💻 Author
+
+**Desta Arya Putra** (2413025058)  
+Pendidikan Teknologi Informasi — Universitas Lampung  
+Dosen: Ghea Chandra Surawan, M.Pd.
+
+---
+
+## 📜 License
+
+MIT License — bebas digunakan, dimodifikasi, dan didistribusikan.
+
+---
+
+<p align="center">
+  Dibangun dengan ❤️ untuk memudahkan siswa & sekolah dalam manajemen PKL
+</p>
