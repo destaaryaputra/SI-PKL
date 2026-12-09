@@ -119,9 +119,9 @@ flutter run                  # Android Emulator
 
 ## 📱 Download APK
 
-[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/DestaArya/SI-PKL/releases/latest/download/app-release.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/destaaryaputra/SI-PKL/releases/latest/download/app-release.apk)
 
-**Release**: [GitHub Releases](https://github.com/DestaArya/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
+**Release**: [GitHub Releases](https://github.com/destaaryaputra/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
 
 Atau build sendiri:
 ```powershell
