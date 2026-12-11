@@ -48,7 +48,7 @@ graph LR
 ```
 
 **Teknologi:**
-- **Frontend:** Flutter 3.24, Dart 3.5, flutter_map, latlong2, fl_chart, shared_preferences
+- **Frontend:** Flutter 3.24+, Dart 3.5+, flutter_map, latlong2, CustomPaint Charts, shared_preferences, url_launcher
 - **Backend:** Laravel 12, PHP 8.2, Sanctum, Eloquent ORM
 - **Database:** SQLite (dev) / MySQL (production)
 - **Peta:** OpenStreetMap (gratis, no API key) + Overpass API (tempat sekitar)
@@ -119,9 +119,9 @@ flutter run                  # Android Emulator
 
 ## 📱 Download APK
 
-[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/destaaryaputra/SI-PKL/releases/latest/download/app-release.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/destaaryaputra/SI-PKL/releases/latest/download/SI-PKL-v1.0.0.apk)
 
-**Release**: [GitHub Releases](https://github.com/destaaryaputra/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
+**Release**: [GitHub Releases](https://github.com/destaaryaputra/SI-PKL/releases/latest) — `SI-PKL-v1.0.0.apk` (~56 MB)
 
 Atau build sendiri:
 ```powershell
