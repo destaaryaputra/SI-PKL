@@ -118,6 +118,6 @@
 
 - [x] **Step 3: Verify links and offline independence.** Confirm all section links navigate to their matching IDs, every local image loads, and the download link opens the SI-PKL Releases page. Confirm the page still renders when the Laravel backend is stopped.
 
-- [ ] **Step 4: Check the Pages run after merge/deployment.** Once the workflow runs on `main`, inspect its GitHub Actions result and open the workflow's returned `page_url`. Fix any broken subpath asset URLs before adding the verified URL to `README.md`.
+- [x] **Step 4: Check the Pages run after merge/deployment.** Inspect the GitHub Actions run on `main`, verify the returned `page_url` and deployed assets return HTTP 200, then add the verified URL to `README.md`.
 
 - [x] **Step 5: Run final repository checks.** Run `git diff --check` and inspect `git status --short`; ensure no local `.env`, browser profile, or other temporary files are included. Run `flutter analyze` and `php artisan test` only if a change touched the mobile or backend source; the landing-page change itself must not alter those applications.
