@@ -130,6 +130,14 @@ flutter build apk --release
 # Output: mobile/build/app/outputs/flutter-apk/app-release.apk
 ```
 
+## 🌐 Landing Page
+
+The public project introduction page is maintained in [`landing/`](landing/). The
+`Deploy landing page` GitHub Actions workflow publishes this static directory to
+GitHub Pages when changes reach `main`. Set the repository's Pages build source
+to **GitHub Actions** in **Settings → Pages**; the published URL appears in the
+successful workflow run.
+
 ---
 
 ## 🗃️ Database Schema
