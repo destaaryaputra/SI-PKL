@@ -8,7 +8,7 @@ Create a public, shareable page that introduces SI-PKL as a project and gives vi
 
 - Indonesian-speaking students, school staff, industry partners, and project reviewers.
 - Describe the student and school-admin workflows accurately and without unverified impact or usage claims.
-- Show the project name only in credits; omit personal identity details.
+- Show the project name; omit personal identity details.
 
 ## Approved visual direction
 
