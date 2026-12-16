@@ -119,9 +119,9 @@ flutter run                  # Android Emulator
 
 ## 📱 Download APK
 
-[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/destaaryaputra/SI-PKL/releases/latest/download/app-release.apk)
+[![Download APK](https://img.shields.io/badge/Download-APK-blue?style=for-the-badge&logo=android)](https://github.com/destaaryaputra/SI-PKL/releases)
 
-**Release**: [GitHub Releases](https://github.com/destaaryaputra/SI-PKL/releases/latest) — `app-release.apk` (~56 MB)
+**Release**: [GitHub Releases](https://github.com/destaaryaputra/SI-PKL/releases) — pilih APK dari rilis terbaru (~56 MB).
 
 Atau build sendiri:
 ```powershell
@@ -129,6 +129,14 @@ cd mobile
 flutter build apk --release
 # Output: mobile/build/app/outputs/flutter-apk/app-release.apk
 ```
+
+## 🌐 Landing Page
+
+The public project introduction page is maintained in [`landing/`](landing/). The
+`Deploy landing page` GitHub Actions workflow publishes this static directory to
+GitHub Pages when changes reach `main`. Set the repository's Pages build source
+to **GitHub Actions** in **Settings → Pages**; the published URL appears in the
+successful workflow run.
 
 ---
 

@@ -8,6 +8,7 @@
 !LICENSE
 !.github/
 !docs/
+!landing/
 # PDF dan file proposal diabaikan
 *.pdf
 *.txt
